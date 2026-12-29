@@ -3,7 +3,7 @@
 
   /* ---------- Isi dengan kredensial proyek Supabase Anda ---------- */
   const SUPABASE_URL = "https://sivfkhdhgncsizqtvgee.supabase.co";  
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpdmZraGRoZ25jc2l6cXR2Z2VlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0NDE0NTMsImV4cCI6MjExNDAxNzQ1M30.VU1CHlqooWC-iH25D6bMJFRbqHKm7UyAbafFO2rE4_I';
+  const SUPABASE_ANON_KEY = 'sb_publishable_wL3PWdk631iu1fXLXtflGA_-0JTvdyw;
 
   // Inisialisasi client (di-comment karena kredensial belum diisi).
   // Catatan: nama variabel "supabaseClient" dipakai agar tidak bentrok dengan
