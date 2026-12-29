@@ -1,18 +1,3 @@
-/* supabase-config.js — templat koneksi Supabase & helper data untuk LKP Binar Komputer Tegal.
- *
- * Cara mengaktifkan:
- * 1. Buat proyek di https://supabase.com lalu buka Project Settings > API.
- * 2. Ganti SUPABASE_URL dan SUPABASE_ANON_KEY di bawah ini.
- * 3. Pastikan halaman HTML sudah memuat CDN Supabase:
- *    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
- * 4. Selama URL / key masih berisi "YOUR_", semua helper otomatis mengembalikan
- *    { ok: false, source: "dummy" } dan app.js memakai data dummy lokal.
- *
- * Tabel Supabase yang dipakai:
- * - courses            : id, title, category, price, modes (text[]), duration, description, modules (jsonb)
- * - registrations      : id, full_name, whatsapp, email, course_id, mode, created_at
- * - student_progress   : id, student_id, course_id, completed_modules (text[]), updated_at
- */
 (function () {
   "use strict";
 
