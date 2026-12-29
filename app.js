@@ -1,10 +1,3 @@
-/* app.js — logika interaksi UI, data dummy kursus, dan local state untuk LKP Binar Komputer Tegal.
- * Dipakai oleh index.html (katalog, form pendaftaran, chat) dan dashboard.html (progress, modul, sertifikat).
- * Jika Supabase belum dikonfigurasi (lihat supabase-config.js), semua data memakai fallback lokal.
- */
-(function () {
-  "use strict";
-
   /* ============================================================
    * 1. KONFIGURASI GOOGLE FORM (ganti dengan tautan resmi Anda)
    * ============================================================ */
