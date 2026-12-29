@@ -3,7 +3,7 @@
 
   /* ---------- Isi dengan kredensial proyek Supabase Anda ---------- */
   const SUPABASE_URL = "https://sivfkhdhgncsizqtvgee.supabase.co";  
-  const SUPABASE_ANON_KEY = 'sb_publishable_wL3PWdk631iu1fXLXtflGA_-0JTvdyw;
+  const SUPABASE_ANON_KEY = 'sb_publishable_wL3PWdk631iu1fXLXtflGA_-0JTvdyw';
 
   // Inisialisasi client (di-comment karena kredensial belum diisi).
   // Catatan: nama variabel "supabaseClient" dipakai agar tidak bentrok dengan
