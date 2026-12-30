@@ -3,16 +3,15 @@
    * 1. KONFIGURASI GOOGLE FORM (ganti dengan tautan resmi Anda)
    * ============================================================ */
   const GOOGLE_FORMS = {
-    pendaftaran: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_LINK_FORM_PENDAFTARAN/viewform",
-    pembayaran: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_LINK_FORM_BUKTI_PEMBAYARAN/viewform"
+    pendaftaran: "https://google.com",
+    pembayaran: "https://google.com"
   };
 
   const CONTACT = {
     waDisplay: "0857-2573-7285",
-    waLink: "https://wa.me/6285725737285"
+    waLink: "https://wa.me"
   };
 
-  /* Akun guru demo (login di login-guru.html). Ganti dengan autentikasi Supabase saat aktif. */
   const GURU_ACCOUNT = {
     email: "guru@binarkomputer.sch.id",
     password: "binar123",
@@ -21,8 +20,6 @@
 
   /* ============================================================
    * 2. DATA DUMMY KURSUS (fallback jika Supabase belum aktif)
-   *    Semua kursus BERBAYAR dan punya mode ONLINE + OFFLINE.
-   *    Setiap modul punya tautan kuis eksternal (Google Form).
    * ============================================================ */
   let COURSES = [
     {
@@ -35,10 +32,10 @@
       duration: "24 jam · 8 pertemuan",
       description: "Kuasai Word, Excel, dan PowerPoint untuk pekerjaan kantor sehari-hari.",
       modules: [
-        { id: "office-m1", title: "Pengenalan Komputer & Manajemen File", type: "Video", duration: "20 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_OFFICE_1/viewform" },
-        { id: "office-m2", title: "Microsoft Word: Surat & Laporan", type: "Video", duration: "35 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_OFFICE_2/viewform" },
-        { id: "office-m3", title: "Microsoft Excel: Rumus Dasar & Tabel", type: "Video", duration: "45 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_OFFICE_3/viewform" },
-        { id: "office-m4", title: "Microsoft PowerPoint: Presentasi Kerja", type: "Video", duration: "30 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_OFFICE_4/viewform" }
+        { id: "office-m1", title: "Pengenalan Komputer & Manajemen File", type: "Video", duration: "20 menit", quizUrl: "https://google.com" },
+        { id: "office-m2", title: "Microsoft Word: Surat & Laporan", type: "Video", duration: "35 menit", quizUrl: "https://google.com" },
+        { id: "office-m3", title: "Microsoft Excel: Rumus Dasar & Tabel", type: "Video", duration: "45 menit", quizUrl: "https://google.com" },
+        { id: "office-m4", title: "Microsoft PowerPoint: Presentasi Kerja", type: "Video", duration: "30 menit", quizUrl: "https://google.com" }
       ]
     },
     {
@@ -51,10 +48,10 @@
       duration: "30 jam · 10 pertemuan",
       description: "Belajar desain poster, logo, dan konten media sosial dengan Canva & CorelDRAW.",
       modules: [
-        { id: "desain-m1", title: "Prinsip Dasar Desain & Warna", type: "Video", duration: "25 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_DESAIN_1/viewform" },
-        { id: "desain-m2", title: "Tipografi & Layout", type: "Video", duration: "30 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_DESAIN_2/viewform" },
-        { id: "desain-m3", title: "Membuat Logo Sederhana", type: "Video", duration: "40 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_DESAIN_3/viewform" },
-        { id: "desain-m4", title: "Konten Media Sosial & Portofolio", type: "Video", duration: "35 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_DESAIN_4/viewform" }
+        { id: "desain-m1", title: "Prinsip Dasar Desain & Warna", type: "Video", duration: "25 menit", quizUrl: "https://google.com" },
+        { id: "desain-m2", title: "Tipografi & Layout", type: "Video", duration: "30 menit", quizUrl: "https://google.com" },
+        { id: "desain-m3", title: "Membuat Logo Sederhana", type: "Video", duration: "40 menit", quizUrl: "https://google.com" },
+        { id: "desain-m4", title: "Konten Media Sosial & Portofolio", type: "Video", duration: "35 menit", quizUrl: "https://google.com" }
       ]
     },
     {
@@ -67,10 +64,10 @@
       duration: "36 jam · 12 pertemuan",
       description: "Rakit komputer, pasang jaringan LAN, dan konfigurasi server dasar.",
       modules: [
-        { id: "tkj-m1", title: "Perakitan & Troubleshooting Komputer", type: "Video", duration: "40 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_TKJ_1/viewform" },
-        { id: "tkj-m2", title: "Pengkabelan & Topologi Jaringan", type: "Video", duration: "35 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_TKJ_2/viewform" },
-        { id: "tkj-m3", title: "IP Address & Konfigurasi Router", type: "Video", duration: "45 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_TKJ_3/viewform" },
-        { id: "tkj-m4", title: "Dasar Server & Keamanan Jaringan", type: "Video", duration: "45 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_TKJ_4/viewform" }
+        { id: "tkj-m1", title: "Perakitan & Troubleshooting Komputer", type: "Video", duration: "40 menit", quizUrl: "https://google.com" },
+        { id: "tkj-m2", title: "Pengkabelan & Topologi Jaringan", type: "Video", duration: "35 menit", quizUrl: "https://google.com" },
+        { id: "tkj-m3", title: "IP Address & Konfigurasi Router", type: "Video", duration: "45 menit", quizUrl: "https://google.com" },
+        { id: "tkj-m4", title: "Dasar Server & Keamanan Jaringan", type: "Video", duration: "45 menit", quizUrl: "https://google.com" }
       ]
     },
     {
@@ -83,63 +80,30 @@
       duration: "40 jam · 14 pertemuan",
       description: "Bangun website pertamamu dengan HTML, CSS, dan JavaScript.",
       modules: [
-        { id: "web-m1", title: "HTML5: Struktur Halaman", type: "Video", duration: "30 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_WEB_1/viewform" },
-        { id: "web-m2", title: "CSS3: Tampilan & Responsif", type: "Video", duration: "45 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_WEB_2/viewform" },
-        { id: "web-m3", title: "JavaScript Dasar & Interaksi", type: "Video", duration: "50 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_WEB_3/viewform" },
-        { id: "web-m4", title: "Deploy Website & Portofolio", type: "Video", duration: "35 menit", quizUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGANTI_KUIS_WEB_4/viewform" }
+        { id: "web-m1", title: "HTML5: Struktur Halaman", type: "Video", duration: "30 menit", quizUrl: "https://google.com" },
+        { id: "web-m2", title: "CSS3: Tampilan & Responsif", type: "Video", duration: "45 menit", quizUrl: "https://google.com" },
+        { id: "web-m3", title: "JavaScript Dasar & Interaksi", type: "Video", duration: "50 menit", quizUrl: "https://google.com" },
+        { id: "web-m4", title: "Deploy Website & Portofolio", type: "Video", duration: "35 menit", quizUrl: "https://google.com" }
       ]
     }
   ];
 
   /* ============================================================
-   * 3. LOCAL STATE (fallback sebelum Supabase aktif)
+   * 3. LOCAL STATE & DATA GURU
    * ============================================================ */
   const STORAGE_KEY = "binar_lms_state_v1";
+  const GURU_SESSION_KEY = "binar_guru_session";
+  const STUDENTS_KEY = "binar_lms_students_v1";
+  const CONTENT_KEY = "binar_lms_guru_content_v1";
 
   const DEFAULT_STATE = {
-    student: {
-      name: "Raka Pratama",
-      whatsapp: "0812-3456-7890",
-      email: "raka@binarkomputer.sch.id"
-    },
+    student: { name: "Raka Pratama", whatsapp: "0812-3456-7890", email: "raka@binarkomputer.sch.id" },
     enrollments: [
       { courseId: "office-suite", mode: "ONLINE", completed: ["office-m1", "office-m2"] },
       { courseId: "desain-grafis", mode: "OFFLINE", completed: [] }
     ],
     activeCourseId: "office-suite"
   };
-
-  function clone(value) {
-    return JSON.parse(JSON.stringify(value));
-  }
-
-  function loadState() {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.student && Array.isArray(parsed.enrollments)) return parsed;
-      }
-    } catch (error) {
-      /* abaikan, pakai state default */
-    }
-    return clone(DEFAULT_STATE);
-  }
-
-  function saveState(state) {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (error) {
-      /* LocalStorage tidak tersedia: state tetap hidup selama halaman terbuka */
-    }
-  }
-
-  /* ============================================================
-   * 3b. DATA GURU: siswa bimbingan, materi, tugas, sertifikat
-   * ============================================================ */
-  const GURU_SESSION_KEY = "binar_guru_session";
-  const STUDENTS_KEY = "binar_lms_students_v1";
-  const CONTENT_KEY = "binar_lms_guru_content_v1";
 
   const DEFAULT_STUDENTS = [
     { id: "stu-1", name: "Raka Pratama", whatsapp: "0812-3456-7890", email: "raka@binarkomputer.sch.id", courseId: "office-suite", mode: "ONLINE", completed: ["office-m1", "office-m2"] },
@@ -157,6 +121,23 @@
     certificates: []
   };
 
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
+
+  function loadState() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.student && Array.isArray(parsed.enrollments)) return parsed;
+      }
+    } catch (error) {}
+    return clone(DEFAULT_STATE);
+  }
+
+  function saveState(state) {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (error) {}
+  }
+
   function loadJson(key, fallback, isValid) {
     try {
       const raw = window.localStorage.getItem(key);
@@ -164,55 +145,29 @@
         const parsed = JSON.parse(raw);
         if (!isValid || isValid(parsed)) return parsed;
       }
-    } catch (error) {
-      /* abaikan, pakai data default */
-    }
+    } catch (error) {}
     return clone(fallback);
   }
 
   function saveJson(key, value) {
-    try {
-      window.localStorage.setItem(key, JSON.stringify(value));
-      return true;
-    } catch (error) {
-      /* LocalStorage tidak tersedia atau penuh */
-      return false;
-    }
+    try { window.localStorage.setItem(key, JSON.stringify(value)); return true; } catch (error) { return false; }
   }
 
-  function loadStudents() {
-    const list = loadJson(STUDENTS_KEY, DEFAULT_STUDENTS, Array.isArray);
-    return list;
-  }
-
-  function saveStudents(list) {
-    saveJson(STUDENTS_KEY, list);
-  }
-
+  function loadStudents() { return loadJson(STUDENTS_KEY, DEFAULT_STUDENTS, Array.isArray); }
+  function saveStudents(list) { saveJson(STUDENTS_KEY, list); }
   function loadContent() {
     return loadJson(CONTENT_KEY, DEFAULT_CONTENT, function (item) {
       return item && Array.isArray(item.assignments) && Array.isArray(item.materials) && Array.isArray(item.certificates);
     });
   }
-
-  function saveContent(content) {
-    return saveJson(CONTENT_KEY, content);
-  }
+  function saveContent(content) { return saveJson(CONTENT_KEY, content); }
 
   function isGuruLoggedIn() {
-    try {
-      return !!window.localStorage.getItem(GURU_SESSION_KEY);
-    } catch (error) {
-      return false;
-    }
+    try { return !!window.localStorage.getItem(GURU_SESSION_KEY); } catch (error) { return false; }
   }
 
   function guruSession() {
-    try {
-      return JSON.parse(window.localStorage.getItem(GURU_SESSION_KEY) || "{}");
-    } catch (error) {
-      return {};
-    }
+    try { return JSON.parse(window.localStorage.getItem(GURU_SESSION_KEY) || "{}"); } catch (error) { return {}; }
   }
 
   function normalizeWa(number) {
@@ -226,7 +181,7 @@
   function waChatLink(number, text) {
     const target = normalizeWa(number);
     if (!target) return "";
-    return "https://wa.me/" + target + (text ? "?text=" + encodeURIComponent(text) : "");
+    return "https://wa.me" + target + (text ? "?text=" + encodeURIComponent(text) : "");
   }
 
   function upsertStudent(entry) {
@@ -265,15 +220,12 @@
   }
 
   /* ============================================================
-   * 4. UTILITAS
+   * 4. UTILITAS & SINKRONISASI SUPABASE
    * ============================================================ */
   function escapeHtml(value) {
     return String(value === undefined || value === null ? "" : value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
   }
 
   function formatRupiah(number) {
@@ -291,7 +243,6 @@
       (isOnline ? "● ONLINE" : "● OFFLINE") + "</span>";
   }
 
-  /* Ambil kursus dari Supabase jika sudah dikonfigurasi; jika tidak, tetap pakai dummy. */
   async function refreshCourses() {
     if (window.BinarSupabase && window.BinarSupabase.isConfigured) {
       const result = await window.BinarSupabase.fetchCoursesFromSupabase(COURSES);
@@ -303,6 +254,33 @@
     }
   }
 
+  async function syncGuruDataFromSupabase() {
+    if (!window.BinarSupabase || !window.BinarSupabase.isConfigured) return;
+    const [stuRes, conRes] = await Promise.all([
+      window.BinarSupabase.fetchAllStudentsFromSupabase(),
+      window.BinarSupabase.fetchGuruContentsFromSupabase()
+    ]);
+    if (stuRes && stuRes.ok) saveStudents(stuRes.data);
+    if (conRes && conRes.ok && conRes.data) saveContent(conRes.data);
+  }
+
+  async function syncStudentDataFromSupabase(state) {
+    if (!window.BinarSupabase || !window.BinarSupabase.isConfigured) return;
+    const [conRes, progRes] = await Promise.all([
+      window.BinarSupabase.fetchGuruContentsFromSupabase(),
+      state.student && state.student.email
+        ? window.BinarSupabase.getStudentProgressFromSupabase(state.student.email)
+        : Promise.resolve({ ok: false, data: [] })
+    ]);
+    if (conRes && conRes.ok && conRes.data) saveContent(conRes.data);
+    if (progRes && progRes.ok && Array.isArray(progRes.data)) {
+      progRes.data.forEach(function (row) {
+        const enr = state.enrollments.find(function (e) { return e.courseId === row.course_id; });
+        if (enr && Array.isArray(row.completed_modules)) enr.completed = row.completed_modules;
+      });
+      saveState(state);
+    }
+  }
   /* ============================================================
    * 5. HALAMAN UTAMA (index.html)
    * ============================================================ */
@@ -416,12 +394,10 @@
         mode: mode
       };
 
-      /* Kirim ke Supabase jika sudah aktif; jika belum, lanjut dengan state lokal. */
       if (window.BinarSupabase) {
         await window.BinarSupabase.registerStudentToSupabase(data);
       }
 
-      /* Simpan ke local state agar Dashboard Siswa langsung menampilkan kursus ini. */
       const state = loadState();
       state.student = { name: name, whatsapp: whatsapp, email: email };
       const existing = state.enrollments.find(function (item) { return item.courseId === courseId; });
@@ -433,7 +409,6 @@
       state.activeCourseId = courseId;
       saveState(state);
 
-      /* Catat siswa baru agar muncul di Dashboard Guru (pantau siswa). */
       upsertStudent({ name: name, whatsapp: whatsapp, email: email, courseId: courseId, mode: mode, completed: existing ? existing.completed : [] });
 
       showRegisterModal(data);
@@ -448,10 +423,10 @@
     content.innerHTML =
       '<div class="flex items-start justify-between gap-4">' +
         '<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">' +
-          '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' +
+          '<svg xmlns="http://w3.org" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' +
         "</div>" +
         '<button type="button" data-close-modal class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600" aria-label="Tutup">' +
-          '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>' +
+          '<svg xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>' +
         "</button>" +
       "</div>" +
       '<h3 id="modalTitle" class="mt-4 text-xl font-extrabold text-slate-900">Pendaftaran berhasil dikirim</h3>' +
@@ -501,7 +476,7 @@
   }
 
   /* ============================================================
-   * 6. FLOATING AI ASSISTANT (chatbot statis + quick reply chips)
+   * 6. FLOATING AI ASSISTANT
    * ============================================================ */
   const CHAT_QUICK = [
     { label: "Info Kursus", key: "info" },
@@ -623,7 +598,6 @@
       input.value = "";
     });
   }
-
   /* ============================================================
    * 7. DASHBOARD SISWA (dashboard.html)
    * ============================================================ */
@@ -631,9 +605,8 @@
     const root = document.getElementById("dashRoot");
     if (!root) return;
 
-    refreshCourses().then(function () {
+    refreshCourses().then(async function () {
       let state = loadState();
-      /* Lengkapi state jika kursus tersimpan tidak ada di daftar kursus. */
       state.enrollments = state.enrollments.filter(function (item) { return !!findCourse(item.courseId); });
       if (!state.enrollments.length) {
         const first = COURSES[0];
@@ -646,6 +619,8 @@
         state.activeCourseId = state.enrollments[0] ? state.enrollments[0].courseId : "";
       }
       saveState(state);
+
+      await syncStudentDataFromSupabase(state);
       renderDashboard(root, state);
 
       root.addEventListener("click", async function (event) {
@@ -760,7 +735,6 @@
     const totalModules = course.modules.length;
     const doneModules = course.modules.filter(function (mod) { return enrollment.completed.indexOf(mod.id) !== -1; }).length;
 
-    /* --- Ringkasan siswa --- */
     const summary =
       '<section class="rounded-2xl bg-gradient-to-br from-navy-dark via-navy to-blue-800 p-6 text-white shadow-lg sm:p-8">' +
         '<div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">' +
@@ -787,7 +761,6 @@
         "</div>" +
       "</section>";
 
-    /* --- Tab kursus (jika lebih dari satu) --- */
     const tabs = state.enrollments.length > 1
       ? '<div class="flex flex-wrap gap-2">' + state.enrollments.map(function (item) {
           const c = findCourse(item.courseId);
@@ -798,7 +771,6 @@
         }).join("") + "</div>"
       : "";
 
-    /* --- Daftar modul --- */
     const modules = course.modules.map(function (mod, index) {
       const done = enrollment.completed.indexOf(mod.id) !== -1;
       return '<li class="flex flex-col gap-3 rounded-xl border ' + (done ? "border-emerald-200 bg-emerald-50/60" : "border-slate-200 bg-white") + ' p-4 sm:flex-row sm:items-center">' +
@@ -817,7 +789,7 @@
         '<div class="flex shrink-0 flex-wrap gap-2">' +
           '<button type="button" data-quiz="' + escapeHtml(mod.quizUrl) + '" class="inline-flex items-center gap-1.5 rounded-lg border border-navy px-3 py-2 text-xs font-extrabold text-navy transition hover:bg-blue-50">' +
             "Kerjakan Kuis Modul" +
-            '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>' +
+            '<svg xmlns="http://w3.org" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>' +
           "</button>" +
           '<button type="button" data-toggle-module="' + escapeHtml(mod.id) + '" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-extrabold transition ' +
             (done ? "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100" : "bg-navy text-white hover:bg-navy-dark") + '">' +
@@ -840,7 +812,6 @@
         '<p class="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-500">Kuis dikerjakan di Google Form (tab baru). Tekan "Selesai" pada modul setelah video materi dipelajari. Admin memverifikasi nilai kuis dan pembayaran.</p>' +
       "</section>";
 
-    /* --- Evaluasi & Kuis (ringkasan link) --- */
     const quizSection =
       '<section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">' +
         '<h3 class="text-lg font-extrabold text-slate-900">Evaluasi &amp; Kuis</h3>' +
@@ -849,13 +820,12 @@
           course.modules.map(function (mod, index) {
             return '<button type="button" data-quiz="' + escapeHtml(mod.quizUrl) + '" class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left text-sm font-bold text-slate-700 transition hover:border-navy hover:bg-blue-50 hover:text-navy">' +
               "<span>Kuis Modul " + (index + 1) + "</span>" +
-              '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>' +
+              '<svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>' +
             "</button>";
           }).join("") +
         "</div>" +
       "</section>";
 
-    /* --- Sertifikat (hanya diunggah oleh guru) --- */
     const certSection =
       '<section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">' +
         '<h3 class="text-lg font-extrabold text-slate-900">Sertifikat</h3>' +
@@ -863,7 +833,6 @@
         '<p class="mt-1 max-w-xl text-xs text-slate-400">Siswa tidak dapat membuat sertifikat sendiri. Sertifikat yang sudah diunggah guru muncul di bagian "Sertifikat Saya" di bawah.</p>' +
       "</section>";
 
-    /* --- Materi & tugas dari guru (berdasarkan kursus aktif) --- */
     const content = loadContent();
     const guruMaterials = content.materials.filter(function (item) { return item.courseId === course.id; });
     const guruAssignments = content.assignments.filter(function (item) { return item.courseId === course.id; });
@@ -945,10 +914,8 @@
 
     root.innerHTML = summary + tabs + moduleSection + materialSection + taskSection + quizSection + certSection + guruCertSection;
   }
-
   /* ============================================================
    * 8. NOMOR SERTIFIKAT
-   *    File sertifikat hanya diunggah oleh guru di guru-dashboard.html.
    * ============================================================ */
   function certificateNumber() {
     const now = new Date();
@@ -984,9 +951,7 @@
           name: GURU_ACCOUNT.name,
           loginAt: new Date().toISOString()
         }));
-      } catch (error) {
-        /* LocalStorage tidak tersedia */
-      }
+      } catch (error) {}
       window.location.href = "guru-dashboard.html";
     });
   }
@@ -999,13 +964,14 @@
       return;
     }
 
-    refreshCourses().then(function () {
+    refreshCourses().then(async function () {
+      await syncGuruDataFromSupabase();
       renderGuruDashboard(root);
 
-      root.addEventListener("click", function (event) {
+      root.addEventListener("click", async function (event) {
         const logoutBtn = event.target.closest("[data-guru-logout]");
         if (logoutBtn) {
-          try { window.localStorage.removeItem(GURU_SESSION_KEY); } catch (error) { /* abaikan */ }
+          try { window.localStorage.removeItem(GURU_SESSION_KEY); } catch (error) {}
           window.location.href = "login-guru.html";
           return;
         }
@@ -1018,30 +984,44 @@
           if (Array.isArray(content[type])) {
             content[type] = content[type].filter(function (item) { return item.id !== id; });
             saveContent(content);
+            if (window.BinarSupabase && window.BinarSupabase.isConfigured) {
+              await window.BinarSupabase.deleteGuruContentFromSupabase(id);
+            }
             renderGuruDashboard(root);
           }
           return;
         }
-
       });
 
-      root.addEventListener("submit", function (event) {
+      root.addEventListener("submit", async function (event) {
         const form = event.target;
 
         if (form.id === "matForm") {
           event.preventDefault();
           const title = document.getElementById("matTitle").value.trim();
           if (!title) { alert("Judul materi wajib diisi."); return; }
-          const content = loadContent();
-          content.materials.unshift({
+          const newItem = {
             id: "mat-" + Date.now(),
             courseId: document.getElementById("matCourse").value,
             title: title,
             type: document.getElementById("matType").value,
             link: document.getElementById("matLink").value.trim(),
             note: document.getElementById("matNote").value.trim()
-          });
+          };
+          const content = loadContent();
+          content.materials.unshift(newItem);
           saveContent(content);
+          if (window.BinarSupabase && window.BinarSupabase.isConfigured) {
+            await window.BinarSupabase.saveGuruContentToSupabase({
+              id: newItem.id,
+              type: "material",
+              course_id: newItem.courseId,
+              title: newItem.title,
+              content_type: newItem.type,
+              link: newItem.link,
+              note: newItem.note
+            });
+          }
           renderGuruDashboard(root);
           return;
         }
@@ -1050,16 +1030,28 @@
           event.preventDefault();
           const title = document.getElementById("asgTitle").value.trim();
           if (!title) { alert("Judul tugas wajib diisi."); return; }
-          const content = loadContent();
-          content.assignments.unshift({
+          const newItem = {
             id: "asg-" + Date.now(),
             courseId: document.getElementById("asgCourse").value,
             title: title,
             deadline: document.getElementById("asgDeadline").value,
             link: document.getElementById("asgLink").value.trim(),
             note: document.getElementById("asgNote").value.trim()
-          });
+          };
+          const content = loadContent();
+          content.assignments.unshift(newItem);
           saveContent(content);
+          if (window.BinarSupabase && window.BinarSupabase.isConfigured) {
+            await window.BinarSupabase.saveGuruContentToSupabase({
+              id: newItem.id,
+              type: "assignment",
+              course_id: newItem.courseId,
+              title: newItem.title,
+              deadline: newItem.deadline,
+              link: newItem.link,
+              note: newItem.note
+            });
+          }
           renderGuruDashboard(root);
           return;
         }
@@ -1077,9 +1069,8 @@
           if (!file) { alert("Pilih file sertifikat (PDF atau gambar) yang akan diunggah."); return; }
           if (file.size > 1.5 * 1024 * 1024) { alert("Ukuran file maksimal 1,5 MB agar tersimpan di browser."); return; }
           const reader = new FileReader();
-          reader.onload = function () {
-            const content = loadContent();
-            content.certificates.unshift({
+          reader.onload = async function () {
+            const newCert = {
               id: "cert-" + Date.now(),
               studentEmail: student.email,
               studentName: student.name,
@@ -1091,10 +1082,26 @@
               fileType: file.type,
               fileData: String(reader.result || ""),
               createdAt: new Date().toISOString()
-            });
+            };
+            const content = loadContent();
+            content.certificates.unshift(newCert);
             if (!saveContent(content)) {
               alert("Penyimpanan browser penuh. Hapus sertifikat lama atau gunakan file yang lebih kecil.");
               return;
+            }
+            if (window.BinarSupabase && window.BinarSupabase.isConfigured) {
+              await window.BinarSupabase.saveGuruContentToSupabase({
+                id: newCert.id,
+                type: "certificate",
+                student_email: newCert.studentEmail,
+                student_name: newCert.studentName,
+                course_id: newCert.courseId,
+                mode: newCert.mode,
+                cert_no: newCert.certNo,
+                note: newCert.note,
+                file_name: newCert.fileName,
+                file_data: newCert.fileData
+              });
             }
             renderGuruDashboard(root);
           };
@@ -1120,7 +1127,6 @@
     const inputClass = "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-navy focus:ring-2 focus:ring-navy/20";
     const labelClass = "mb-1 block text-xs font-bold text-slate-600";
 
-    /* --- Kartu header guru --- */
     const stats = [
       { label: "Siswa bimbingan", value: students.length },
       { label: "Materi", value: content.materials.length },
@@ -1147,7 +1153,6 @@
         "</div>" +
       "</section>";
 
-    /* --- Pantau siswa --- */
     const studentRows = students.map(function (student) {
       const course = findCourse(student.courseId);
       const progress = studentProgress(student);
@@ -1185,7 +1190,6 @@
           : '<p class="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-500">Belum ada siswa terdaftar.</p>') +
       "</section>";
 
-    /* --- Daftar materi, tugas, sertifikat --- */
     function contentList(type, emptyText, renderItem, extraAction) {
       const items = content[type] || [];
       if (!items.length) return '<p class="mt-3 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-500">' + escapeHtml(emptyText) + "</p>";
@@ -1200,7 +1204,6 @@
       }).join("") + "</ul>";
     }
 
-    /* --- Form tambah materi --- */
     const materiForm =
       '<form id="matForm" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">' +
         '<h3 class="text-lg font-extrabold text-slate-900">Tambah Materi</h3>' +
@@ -1211,7 +1214,7 @@
             '<div><label for="matCourse" class="' + labelClass + '">Kursus</label><select id="matCourse" class="' + inputClass + '">' + courseOptionsHtml("") + "</select></div>" +
             '<div><label for="matType" class="' + labelClass + '">Jenis</label><select id="matType" class="' + inputClass + '"><option>PDF</option><option>Video</option><option>Link</option></select></div>' +
           "</div>" +
-          '<div><label for="matLink" class="' + labelClass + '">Link materi (opsional)</label><input id="matLink" type="url" placeholder="https://drive.google.com/..." class="' + inputClass + '"></div>' +
+          '<div><label for="matLink" class="' + labelClass + '">Link materi (opsional)</label><input id="matLink" type="url" placeholder="https://google.com" class="' + inputClass + '"></div>' +
           '<div><label for="matNote" class="' + labelClass + '">Catatan (opsional)</label><textarea id="matNote" rows="2" class="' + inputClass + '"></textarea></div>' +
         "</div>" +
         '<button type="submit" class="mt-4 w-full rounded-xl bg-navy px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-navy-dark">Simpan Materi</button>' +
@@ -1229,7 +1232,6 @@
         }) +
       "</section>";
 
-    /* --- Form tambah tugas --- */
     const tugasForm =
       '<form id="asgForm" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">' +
         '<h3 class="text-lg font-extrabold text-slate-900">Tambah Tugas</h3>' +
@@ -1240,7 +1242,7 @@
             '<div><label for="asgCourse" class="' + labelClass + '">Kursus</label><select id="asgCourse" class="' + inputClass + '">' + courseOptionsHtml("") + "</select></div>" +
             '<div><label for="asgDeadline" class="' + labelClass + '">Tenggat (opsional)</label><input id="asgDeadline" type="date" class="' + inputClass + '"></div>' +
           "</div>" +
-          '<div><label for="asgLink" class="' + labelClass + '">Link tugas (opsional)</label><input id="asgLink" type="url" placeholder="https://docs.google.com/..." class="' + inputClass + '"></div>' +
+          '<div><label for="asgLink" class="' + labelClass + '">Link tugas (opsional)</label><input id="asgLink" type="url" placeholder="https://google.com" class="' + inputClass + '"></div>' +
           '<div><label for="asgNote" class="' + labelClass + '">Instruksi (opsional)</label><textarea id="asgNote" rows="2" class="' + inputClass + '"></textarea></div>' +
         "</div>" +
         '<button type="submit" class="mt-4 w-full rounded-xl bg-navy px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-navy-dark">Simpan Tugas</button>' +
@@ -1258,7 +1260,6 @@
         }) +
       "</section>";
 
-    /* --- Form upload sertifikat (khusus guru) --- */
     const certForm =
       '<form id="certForm" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">' +
         '<h3 class="text-lg font-extrabold text-slate-900">Upload Sertifikat</h3>' +
