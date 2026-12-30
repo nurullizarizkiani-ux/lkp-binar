@@ -2,7 +2,7 @@
   "use strict";
 
   /* ---------- KONFIGURASI SUPABASE LKP BINAR ---------- */
-  const SUPABASE_URL = "https://supabase.co";
+  const SUPABASE_URL = "https://sivfkhdhgncsizqtvgee.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_wL3PWdk631iu1fXLXtflGA_-0JTvdyw";
 
   /* ---------- INISIALISASI SUPABASE ---------- */
