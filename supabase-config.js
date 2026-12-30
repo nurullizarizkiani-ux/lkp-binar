@@ -1,9 +1,8 @@
-
 (function () {
   "use strict";
 
   /* ---------- KONFIGURASI SUPABASE LKP BINAR ---------- */
-  const SUPABASE_URL = "https://sivfkhdhgncsizqtvgee.supabase.co";
+  const SUPABASE_URL = "https://supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_wL3PWdk631iu1fXLXtflGA_-0JTvdyw";
 
   /* ---------- INISIALISASI SUPABASE ---------- */
@@ -120,6 +119,108 @@
     }
   }
 
+  /* =========================================================
+     MULAI TAMBAHAN BARU (LANGKAH 2)
+     ========================================================= */
+
+  /* ---------- AMBIL SEMUA SISWA & PROGRESS (UNTUK GURU) ---------- */
+  async function fetchAllStudentsFromSupabase() {
+    if (!supabaseClient) return { ok: false, data: [] };
+    try {
+      const [regRes, progRes] = await Promise.all([
+        supabaseClient.from("registrations").select("*").order("created_at", { ascending: false }),
+        supabaseClient.from("student_progress").select("*")
+      ]);
+      if (regRes.error) throw regRes.error;
+      if (progRes.error) throw progRes.error;
+
+      const progressMap = {};
+      (progRes.data || []).forEach(p => {
+        progressMap[p.student_id.toLowerCase() + "_" + p.course_id] = p.completed_modules || [];
+      });
+
+      const students = (regRes.data || []).map(r => ({
+        id: r.id,
+        name: r.full_name,
+        whatsapp: r.whatsapp,
+        email: r.email,
+        courseId: r.course_id,
+        mode: r.mode || "ONLINE",
+        completed: progressMap[(r.email || "").toLowerCase() + "_" + r.course_id] || []
+      }));
+
+      return { ok: true, data: students };
+    } catch (error) {
+      console.warn("[Supabase] Gagal mengambil daftar siswa:", error);
+      return { ok: false, data: [] };
+    }
+  }
+
+  /* ---------- KELOLA KONTEN GURU (MATERI, TUGAS, SERTIFIKAT) ---------- */
+  async function fetchGuruContentsFromSupabase() {
+    if (!supabaseClient) return { ok: false, data: null };
+    try {
+      const { data, error } = await supabaseClient
+        .from("guru_contents")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+
+      const formatted = { materials: [], assignments: [], certificates: [] };
+      (data || []).forEach(item => {
+        if (item.type === "material") {
+          formatted.materials.push({
+            id: item.id, courseId: item.course_id, title: item.title,
+            type: item.content_type, link: item.link, note: item.note
+          });
+        } else if (item.type === "assignment") {
+          formatted.assignments.push({
+            id: item.id, courseId: item.course_id, title: item.title,
+            deadline: item.deadline, link: item.link, note: item.note
+          });
+        } else if (item.type === "certificate") {
+          formatted.certificates.push({
+            id: item.id, studentEmail: item.student_email, studentName: item.student_name,
+            courseId: item.course_id, mode: item.mode, certNo: item.cert_no,
+            note: item.note, fileName: item.file_name, fileData: item.file_data
+          });
+        }
+      });
+      return { ok: true, data: formatted };
+    } catch (error) {
+      console.warn("[Supabase] Gagal mengambil konten guru:", error);
+      return { ok: false, data: null };
+    }
+  }
+
+  async function saveGuruContentToSupabase(payload) {
+    if (!supabaseClient) return { ok: false };
+    try {
+      const { error } = await supabaseClient.from("guru_contents").insert(payload);
+      if (error) throw error;
+      return { ok: true };
+    } catch (error) {
+      console.warn("[Supabase] Gagal menyimpan konten guru:", error);
+      return { ok: false };
+    }
+  }
+
+  async function deleteGuruContentFromSupabase(id) {
+    if (!supabaseClient) return { ok: false };
+    try {
+      const { error } = await supabaseClient.from("guru_contents").delete().eq("id", id);
+      if (error) throw error;
+      return { ok: true };
+    } catch (error) {
+      console.warn("[Supabase] Gagal menghapus konten guru:", error);
+      return { ok: false };
+    }
+  }
+
+  /* =========================================================
+     AKHIR TAMBAHAN BARU (LANGKAH 2)
+     ========================================================= */
+
   /* ---------- HUBUNGKAN KE APP.JS ---------- */
   window.BinarSupabase = {
     isConfigured,
@@ -127,7 +228,11 @@
     fetchCoursesFromSupabase,
     registerStudentToSupabase,
     getStudentProgressFromSupabase,
-    saveStudentProgressToSupabase
+    saveStudentProgressToSupabase,
+    fetchAllStudentsFromSupabase,
+    fetchGuruContentsFromSupabase,
+    saveGuruContentToSupabase,
+    deleteGuruContentFromSupabase
   };
 
   console.log("[LKP Binar] Supabase configured:", isConfigured);
